@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Flow Design Builder</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="app">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="logo">Workflow builder</h1>
+            </header>
+
+            <!-- Main Layout -->
+            <main class="main-layout">
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Step 1: Introduction -->
+                    <section class="step" id="step-intro" data-step="1">
+                        <div class="step-content">
+                            <h2>What Is a Flow?</h2>
+                            <p class="lead">
+                                A <strong>flow</strong> is the complete path
+                                that work takes through your system - from the
+                                moment something enters your world to the moment
+                                it's done.
+                            </p>
+
+                            <div class="flow-diagram intro-diagram">
+                                <span class="flow-node">Capture</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-node">Process</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-node">Organize</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-node">Do</span>
+                                <span class="flow-arrow">→</span>
+                                <span class="flow-node">Archive</span>
+                            </div>
+
+                            <p>
+                                Think of it like plumbing. Water enters your
+                                house, moves through pipes to where it's needed,
+                                gets used, and drains away. A productivity flow
+                                works the same way.
+                            </p>
+
+                            <div class="info-box">
+                                <h4>A flow defines:</h4>
+                                <ul>
+                                    <li>Which stations exist in your system</li>
+                                    <li>What order items pass through them</li>
+                                    <li>
+                                        What triggers movement from one station
+                                        to the next
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <p>
+                                This builder will help you design a flow that
+                                matches <em>your</em> actual work patterns - not
+                                copy someone else's system.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Step 2: Quadrant Selection -->
+                    <section class="step" id="step-quadrant" data-step="2">
+                        <div class="step-content">
+                            <h2>Map Your Work Type</h2>
+                            <p class="lead">
+                                Where does your work fall on these two
+                                dimensions?
+                            </p>
+
+                            <div class="quadrant-selector">
+                                <div class="axis-label axis-y-high">
+                                    High Volume<br /><span class="axis-hint"
+                                        >20+ items/day</span
+                                    >
+                                </div>
+                                <div class="axis-label axis-y-low">
+                                    Low Volume<br /><span class="axis-hint"
+                                        >1-5 items/day</span
+                                    >
+                                </div>
+                                <div class="axis-label axis-x-left">
+                                    Simple<br /><span class="axis-hint"
+                                        >clear tasks</span
+                                    >
+                                </div>
+                                <div class="axis-label axis-x-right">
+                                    Complex<br /><span class="axis-hint"
+                                        >unclear, multi-step</span
+                                    >
+                                </div>
+
+                                <div class="quadrant-grid">
+                                    <button
+                                        class="quadrant-cell"
+                                        data-quadrant="filter-fast"
+                                    >
+                                        <span class="quadrant-number">1</span>
+                                        <span class="quadrant-name"
+                                            >Filter Fast</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="quadrant-cell"
+                                        data-quadrant="sort-shape"
+                                    >
+                                        <span class="quadrant-number">2</span>
+                                        <span class="quadrant-name"
+                                            >Sort & Shape</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="quadrant-cell"
+                                        data-quadrant="keep-simple"
+                                    >
+                                        <span class="quadrant-number">3</span>
+                                        <span class="quadrant-name"
+                                            >Keep Simple</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="quadrant-cell"
+                                        data-quadrant="craft-plan"
+                                    >
+                                        <span class="quadrant-number">4</span>
+                                        <span class="quadrant-name"
+                                            >Craft & Plan</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="quadrant-details" id="quadrantDetails">
+                                <!-- Populated by JS based on selection -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 3: Process Selection -->
+                    <section class="step" id="step-processes" data-step="3">
+                        <div class="step-content">
+                            <h2>Adjust Your Processes</h2>
+                            <p class="lead">
+                                Based on your quadrant, here are the recommended
+                                processes. Adjust as needed.
+                            </p>
+
+                            <div class="process-list" id="processList">
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="capture"
+                                        checked
+                                        disabled
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >📥 Capture</span
+                                        >
+                                        <span class="process-desc"
+                                            >Get items into your flow fast</span
+                                        >
+                                    </span>
+                                    <span class="process-badge essential"
+                                        >Essential</span
+                                    >
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="triage"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >🔀 Triage</span
+                                        >
+                                        <span class="process-desc"
+                                            >Figure out what something is and
+                                            where it fits</span
+                                        >
+                                        <span class="process-pain-point"
+                                            >Add if: Items pile up at entry, 10+
+                                            items in inbox regularly</span
+                                        >
+                                    </span>
+                                    <span
+                                        class="process-badge"
+                                        data-badge="triage"
+                                    ></span>
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="processing"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >🔧 Processing</span
+                                        >
+                                        <span class="process-desc"
+                                            >Make items actionable and
+                                            feasible</span
+                                        >
+                                        <span class="process-pain-point"
+                                            >Add if: Tasks sit unstarted because
+                                            they're unclear</span
+                                        >
+                                    </span>
+                                    <span
+                                        class="process-badge"
+                                        data-badge="processing"
+                                    ></span>
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="organizing"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >📂 Organizing</span
+                                        >
+                                        <span class="process-desc"
+                                            >Put things where you can find and
+                                            use them</span
+                                        >
+                                        <span class="process-pain-point"
+                                            >Add if: Can't find things when you
+                                            need them</span
+                                        >
+                                    </span>
+                                    <span
+                                        class="process-badge"
+                                        data-badge="organizing"
+                                    ></span>
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="planning"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >🎯 Planning</span
+                                        >
+                                        <span class="process-desc"
+                                            >Decide what deserves attention and
+                                            in what order</span
+                                        >
+                                        <span class="process-pain-point"
+                                            >Add if: Constantly unsure what to
+                                            work on next</span
+                                        >
+                                    </span>
+                                    <span
+                                        class="process-badge"
+                                        data-badge="planning"
+                                    ></span>
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="delegating"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >👥 Delegating</span
+                                        >
+                                        <span class="process-desc"
+                                            >Assign work to responsible
+                                            parties</span
+                                        >
+                                        <span class="process-pain-point"
+                                            >Add if: Handoffs fail, waiting on
+                                            others causes delays</span
+                                        >
+                                    </span>
+                                    <span
+                                        class="process-badge"
+                                        data-badge="delegating"
+                                    ></span>
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="doing"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >⚡ Doing</span
+                                        >
+                                        <span class="process-desc"
+                                            >Execute the work</span
+                                        >
+                                    </span>
+                                    <span class="process-badge essential"
+                                        >Essential</span
+                                    >
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="reviewing"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >🔍 Reviewing</span
+                                        >
+                                        <span class="process-desc"
+                                            >Identify what needs modification or
+                                            improvement</span
+                                        >
+                                        <span class="process-pain-point"
+                                            >Add if: Projects stall silently,
+                                            surprises emerge</span
+                                        >
+                                    </span>
+                                    <span
+                                        class="process-badge"
+                                        data-badge="reviewing"
+                                    ></span>
+                                </label>
+
+                                <label class="process-item">
+                                    <input
+                                        type="checkbox"
+                                        name="process"
+                                        value="cleanup"
+                                    />
+                                    <span class="process-info">
+                                        <span class="process-name"
+                                            >🧹 Cleanup</span
+                                        >
+                                        <span class="process-desc"
+                                            >Keep system entropy low</span
+                                        >
+                                    </span>
+                                    <span class="process-badge essential"
+                                        >Essential</span
+                                    >
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 4: Component Selection - Capture -->
+                    <section
+                        class="step"
+                        id="step-capture"
+                        data-step="4"
+                        data-requires="capture"
+                    >
+                        <div class="step-content">
+                            <h2>📥 Capture Components</h2>
+                            <p class="lead">
+                                When and how do items enter your system?
+                            </p>
+
+                            <div class="decision-tree" id="captureTree">
+                                <div class="question-card">
+                                    <p class="question">
+                                        When do you typically capture items?
+                                    </p>
+                                    <div class="options">
+                                        <button
+                                            class="option-btn"
+                                            data-capture="journal"
+                                        >
+                                            <span class="option-title"
+                                                >Throughout the day, on the
+                                                go</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Journal/Agenda</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn"
+                                            data-capture="inbox"
+                                        >
+                                            <span class="option-title"
+                                                >In dedicated sessions
+                                                (morning/evening)</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Inbox</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn"
+                                            data-capture="aggregator"
+                                        >
+                                            <span class="option-title"
+                                                >From multiple
+                                                sources/people</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Aggregator</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn"
+                                            data-capture="templates"
+                                        >
+                                            <span class="option-title"
+                                                >Recurring formats
+                                                repeatedly</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Templates</span
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="component-selection"
+                                id="captureSelection"
+                            >
+                                <h4>Your capture components:</h4>
+                                <div
+                                    class="selected-components"
+                                    id="captureComponents"
+                                >
+                                    <span class="placeholder"
+                                        >Select an option above</span
+                                    >
+                                </div>
+                                <p class="component-tip">
+                                    💡 Choose 1-2 capture components maximum.
+                                    More creates confusion about where to put
+                                    things.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 5: Component Selection - Triage (conditional) -->
+                    <section
+                        class="step"
+                        id="step-triage"
+                        data-step="5"
+                        data-requires="triage"
+                    >
+                        <div class="step-content">
+                            <h2>🔀 Triage Components</h2>
+                            <p class="lead">
+                                Do you prefer to process items immediately or in
+                                batches?
+                            </p>
+
+                            <div class="decision-tree">
+                                <div class="question-card">
+                                    <p class="question">
+                                        How do you prefer to triage?
+                                    </p>
+                                    <div class="options">
+                                        <button
+                                            class="option-btn"
+                                            data-triage="decision-gate"
+                                        >
+                                            <span class="option-title"
+                                                >Immediately as they
+                                                arrive</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Decision Gate</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn"
+                                            data-triage="queue"
+                                        >
+                                            <span class="option-title"
+                                                >In batch sessions</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Queue</span
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="question-card">
+                                    <p class="question">
+                                        Do you get lots of noise/irrelevant
+                                        items?
+                                    </p>
+                                    <div class="options">
+                                        <button
+                                            class="option-btn toggle-btn"
+                                            data-triage-add="relevance-filter"
+                                        >
+                                            <span class="option-title"
+                                                >Yes, constantly</span
+                                            >
+                                            <span class="option-result"
+                                                >+ Relevance Filter</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn toggle-btn"
+                                            data-triage-add="quick-action"
+                                        >
+                                            <span class="option-title"
+                                                >Yes, but many are quick (&lt;2
+                                                min)</span
+                                            >
+                                            <span class="option-result"
+                                                >+ Quick Action Filter</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn toggle-btn"
+                                            data-triage-add="unclear-parking"
+                                        >
+                                            <span class="option-title"
+                                                >Some items lack context to
+                                                categorize</span
+                                            >
+                                            <span class="option-result"
+                                                >+ Unclear Items Parking</span
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="component-selection">
+                                <h4>Your triage components:</h4>
+                                <div
+                                    class="selected-components"
+                                    id="triageComponents"
+                                >
+                                    <span class="placeholder"
+                                        >Select options above</span
+                                    >
+                                </div>
+                                <p class="component-tip">
+                                    💡 Pick either Decision Gate OR Queue as
+                                    your primary method, not both.
+                                </p>
+                            </div>
+
+                            <div class="troubleshooting-tip" data-tip="triage">
+                                <h5>
+                                    ⚠️ Common problem: Items pile up in capture
+                                </h5>
+                                <p>
+                                    If this happens, make triage faster
+                                    (decision gate instead of heavy processing),
+                                    add quick action filter, or schedule
+                                    dedicated triage time.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 6: Component Selection - Processing (conditional) -->
+                    <section
+                        class="step"
+                        id="step-processing"
+                        data-step="6"
+                        data-requires="processing"
+                    >
+                        <div class="step-content">
+                            <h2>🔧 Processing Components</h2>
+                            <p class="lead">
+                                Choose based on what processing problems you
+                                face:
+                            </p>
+
+                            <div class="component-picker">
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="processing-component"
+                                        value="task-expander"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Task Expander</span
+                                        >
+                                        <span class="component-when"
+                                            >When tasks arrive vague or
+                                            unclear</span
+                                        >
+                                        <span class="component-what"
+                                            >Adds next action, context, time
+                                            estimate</span
+                                        >
+                                    </span>
+                                </label>
+
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="processing-component"
+                                        value="project-skeleton"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Project Skeleton</span
+                                        >
+                                        <span class="component-when"
+                                            >When work involves multi-step
+                                            projects</span
+                                        >
+                                        <span class="component-what"
+                                            >Template structure for
+                                            consistency</span
+                                        >
+                                    </span>
+                                </label>
+
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="processing-component"
+                                        value="metadata-enricher"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Metadata Enricher</span
+                                        >
+                                        <span class="component-when"
+                                            >When you rely on tags/metadata to
+                                            filter later</span
+                                        >
+                                        <span class="component-what"
+                                            >Systematic tagging approach</span
+                                        >
+                                    </span>
+                                </label>
+                            </div>
+
+                            <p class="component-tip">
+                                💡 You can use multiple processing components
+                                since they serve different purposes. Most
+                                common: Task Expander + Metadata Enricher.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Step 7: Component Selection - Organizing (conditional) -->
+                    <section
+                        class="step"
+                        id="step-organizing"
+                        data-step="7"
+                        data-requires="organizing"
+                    >
+                        <div class="step-content">
+                            <h2>📂 Organizing Components</h2>
+                            <p class="lead">
+                                How do you naturally search for and retrieve
+                                information?
+                            </p>
+
+                            <div class="spectrum-selector">
+                                <div class="spectrum-header">
+                                    <span>One Home (fixed location)</span>
+                                    <span>Many Homes (flexible views)</span>
+                                </div>
+                                <div class="spectrum-options">
+                                    <button
+                                        class="spectrum-option"
+                                        data-organizing="nested-containers"
+                                    >
+                                        <span class="spectrum-name"
+                                            >Nested Containers</span
+                                        >
+                                        <span class="spectrum-think"
+                                            >"By project"</span
+                                        >
+                                        <span class="spectrum-example"
+                                            >Area → Project → Task</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="spectrum-option"
+                                        data-organizing="time-buckets"
+                                    >
+                                        <span class="spectrum-name"
+                                            >Time Buckets</span
+                                        >
+                                        <span class="spectrum-think"
+                                            >"By when"</span
+                                        >
+                                        <span class="spectrum-example"
+                                            >Now → Next → Later</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="spectrum-option"
+                                        data-organizing="sequential-list"
+                                    >
+                                        <span class="spectrum-name"
+                                            >Sequential List</span
+                                        >
+                                        <span class="spectrum-think"
+                                            >"By priority order"</span
+                                        >
+                                        <span class="spectrum-example"
+                                            >Top to bottom execution</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="spectrum-option"
+                                        data-organizing="context-lists"
+                                    >
+                                        <span class="spectrum-name"
+                                            >Context Lists</span
+                                        >
+                                        <span class="spectrum-think"
+                                            >"By how/where"</span
+                                        >
+                                        <span class="spectrum-example"
+                                            >#home #computer #30min</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="spectrum-option"
+                                        data-organizing="reference-library"
+                                    >
+                                        <span class="spectrum-name"
+                                            >Reference Library</span
+                                        >
+                                        <span class="spectrum-think"
+                                            >"Non-actionable info"</span
+                                        >
+                                        <span class="spectrum-example"
+                                            >Notes, docs, resources by
+                                            topic</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="spectrum-option"
+                                        data-organizing="tag-cloud"
+                                    >
+                                        <span class="spectrum-name"
+                                            >Tag Cloud</span
+                                        >
+                                        <span class="spectrum-think"
+                                            >"By theme"</span
+                                        >
+                                        <span class="spectrum-example"
+                                            >#psychology #article
+                                            #deep-work</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="component-selection">
+                                <h4>Your organizing approach:</h4>
+                                <div
+                                    class="selected-components"
+                                    id="organizingComponents"
+                                >
+                                    <span class="placeholder"
+                                        >Select an option above</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="info-box recommendation">
+                                <h5>Default recommendation</h5>
+                                <p>
+                                    If unsure, start with
+                                    <strong>Nested Containers</strong> (Area →
+                                    Project → Task). This matches how most
+                                    people naturally think about work. Add
+                                    Context Lists (via tags) only when you find
+                                    yourself thinking "I wish I could see
+                                    everything I can do at home."
+                                </p>
+                            </div>
+
+                            <div class="troubleshooting-tip">
+                                <h5>
+                                    ⚠️ Common problem: Can't find things when
+                                    needed
+                                </h5>
+                                <p>
+                                    Reconsider your organizing approach, add
+                                    tag-based organization if hierarchy isn't
+                                    working, or add more saved searches for
+                                    common queries.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 8: Component Selection - Planning (conditional) -->
+                    <section
+                        class="step"
+                        id="step-planning"
+                        data-step="8"
+                        data-requires="planning"
+                    >
+                        <div class="step-content">
+                            <h2>🎯 Planning Components</h2>
+                            <p class="lead">
+                                Choose based on your specific planning problem:
+                            </p>
+
+                            <div class="diagnostic-cards">
+                                <button
+                                    class="diagnostic-card"
+                                    data-planning="commitment-limiter"
+                                >
+                                    <span class="diagnostic-problem"
+                                        >"I say yes to everything / overcommit
+                                        constantly"</span
+                                    >
+                                    <span class="diagnostic-solution"
+                                        >→ Commitment Limiter</span
+                                    >
+                                    <span class="diagnostic-desc"
+                                        >WIP limits, forces prioritization</span
+                                    >
+                                </button>
+
+                                <button
+                                    class="diagnostic-card"
+                                    data-planning="constraint-filter"
+                                >
+                                    <span class="diagnostic-problem"
+                                        >"I try to do deep work when tired /
+                                        wrong task for context"</span
+                                    >
+                                    <span class="diagnostic-solution"
+                                        >→ Constraint Filter</span
+                                    >
+                                    <span class="diagnostic-desc"
+                                        >Match work to available
+                                        time/energy/context</span
+                                    >
+                                </button>
+
+                                <button
+                                    class="diagnostic-card"
+                                    data-planning="priority-matrix"
+                                >
+                                    <span class="diagnostic-problem"
+                                        >"Everything feels equally urgent,
+                                        reactivity drives me"</span
+                                    >
+                                    <span class="diagnostic-solution"
+                                        >→ Priority Matrix</span
+                                    >
+                                    <span class="diagnostic-desc"
+                                        >Separate urgent from important
+                                        explicitly</span
+                                    >
+                                </button>
+
+                                <button
+                                    class="diagnostic-card"
+                                    data-planning="dependency-mapper"
+                                >
+                                    <span class="diagnostic-problem"
+                                        >"I don't know what's blocking what /
+                                        what to do first"</span
+                                    >
+                                    <span class="diagnostic-solution"
+                                        >→ Dependency Mapper</span
+                                    >
+                                    <span class="diagnostic-desc"
+                                        >Visualize blocking relationships</span
+                                    >
+                                </button>
+                            </div>
+
+                            <div class="component-selection">
+                                <h4>Your planning component:</h4>
+                                <div
+                                    class="selected-components"
+                                    id="planningComponents"
+                                >
+                                    <span class="placeholder"
+                                        >Select your primary pain point
+                                        above</span
+                                    >
+                                </div>
+                                <p class="component-tip">
+                                    💡 Start with ONE planning component that
+                                    addresses your primary pain point.
+                                </p>
+                            </div>
+
+                            <div class="troubleshooting-tip">
+                                <h5>
+                                    ⚠️ Common problem: Everything feels urgent,
+                                    nothing gets priority
+                                </h5>
+                                <p>
+                                    Add priority matrix to force explicit
+                                    trade-offs, add constraint filter to
+                                    reality-check commitments, or separate
+                                    "urgent" from "important" explicitly.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 9: Component Selection - Delegating (conditional) -->
+                    <section
+                        class="step"
+                        id="step-delegating"
+                        data-step="9"
+                        data-requires="delegating"
+                    >
+                        <div class="step-content">
+                            <h2>👥 Delegating Components</h2>
+                            <p class="lead">
+                                Select what applies to your collaboration needs:
+                            </p>
+
+                            <div class="component-picker">
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="delegating-component"
+                                        value="waiting-for-list"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Waiting For List</span
+                                        >
+                                        <span class="component-when"
+                                            >You hand off work to others
+                                            frequently</span
+                                        >
+                                        <span class="component-what"
+                                            >Track what you're waiting on</span
+                                        >
+                                    </span>
+                                </label>
+
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="delegating-component"
+                                        value="owner-labels"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Owner Labels</span
+                                        >
+                                        <span class="component-when"
+                                            >Need clear responsibility
+                                            designation</span
+                                        >
+                                        <span class="component-what"
+                                            >Tag items with @person</span
+                                        >
+                                    </span>
+                                </label>
+
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="delegating-component"
+                                        value="handover-template"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Handover Template</span
+                                        >
+                                        <span class="component-when"
+                                            >Handoffs often fail due to missing
+                                            context</span
+                                        >
+                                        <span class="component-what"
+                                            >Standardized delegation
+                                            format</span
+                                        >
+                                    </span>
+                                </label>
+                            </div>
+
+                            <p class="component-tip">
+                                💡 Most common setup: Waiting For List + Owner
+                                Labels (@person tags)
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Step 10: Component Selection - Doing -->
+                    <section
+                        class="step"
+                        id="step-doing"
+                        data-step="10"
+                        data-requires="doing"
+                    >
+                        <div class="step-content">
+                            <h2>⚡ Doing Components</h2>
+                            <p class="lead">
+                                What makes you actually want to execute work?
+                            </p>
+
+                            <div class="decision-tree">
+                                <div class="question-card">
+                                    <p class="question">
+                                        Does your schedule dictate when you
+                                        work?
+                                    </p>
+                                    <div class="options">
+                                        <button
+                                            class="option-btn"
+                                            data-doing-schedule="yes"
+                                        >
+                                            <span class="option-title"
+                                                >Yes</span
+                                            >
+                                            <span class="option-hint"
+                                                >Meetings, appointments,
+                                                structured time</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn"
+                                            data-doing-schedule="no"
+                                        >
+                                            <span class="option-title">No</span>
+                                            <span class="option-hint"
+                                                >Flexible schedule,
+                                                choice-based</span
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="question-card"
+                                    id="doingFollowup"
+                                    style="display: none"
+                                >
+                                    <!-- Populated by JS based on previous answer -->
+                                </div>
+                            </div>
+
+                            <div class="question-card additional-options">
+                                <p class="question">
+                                    Additional components (optional):
+                                </p>
+                                <div class="options">
+                                    <button
+                                        class="option-btn toggle-btn"
+                                        data-doing-add="focus-timer"
+                                    >
+                                        <span class="option-title"
+                                            >I struggle with
+                                            focus/distraction</span
+                                        >
+                                        <span class="option-result"
+                                            >+ Focus Timer</span
+                                        >
+                                    </button>
+                                    <button
+                                        class="option-btn toggle-btn"
+                                        data-doing-add="batch-processor"
+                                    >
+                                        <span class="option-title"
+                                            >I have many small similar
+                                            tasks</span
+                                        >
+                                        <span class="option-result"
+                                            >+ Batch Processor</span
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="component-selection">
+                                <h4>Your doing components:</h4>
+                                <div
+                                    class="selected-components"
+                                    id="doingComponents"
+                                >
+                                    <span class="placeholder"
+                                        >Answer the questions above</span
+                                    >
+                                </div>
+                                <p class="component-tip">
+                                    💡 Your "doing" component is crucial—pick
+                                    what actually makes you want to work, not
+                                    what seems "best."
+                                </p>
+                            </div>
+
+                            <div class="troubleshooting-tip">
+                                <h5>
+                                    ⚠️ Common problem: Items clear triage but
+                                    never get done
+                                </h5>
+                                <p>
+                                    Make "doing" component more
+                                    visible/appealing, add commitment limiter to
+                                    force prioritization, or create daily ritual
+                                    to populate today list.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 11: Component Selection - Reviewing (conditional) -->
+                    <section
+                        class="step"
+                        id="step-reviewing"
+                        data-step="11"
+                        data-requires="reviewing"
+                    >
+                        <div class="step-content">
+                            <h2>🔍 Reviewing Components</h2>
+                            <p class="lead">
+                                Do you trust yourself to review regularly?
+                            </p>
+
+                            <div class="decision-tree">
+                                <div class="question-card">
+                                    <p class="question">
+                                        Do you complete regular reviews?
+                                    </p>
+                                    <div class="options">
+                                        <button
+                                            class="option-btn"
+                                            data-reviewing="checklist"
+                                        >
+                                            <span class="option-title"
+                                                >Yes, I'm consistent with
+                                                scheduled reviews</span
+                                            >
+                                            <span class="option-result"
+                                                >→ Time-Based Review
+                                                Checklist</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn"
+                                            data-reviewing="automatic"
+                                        >
+                                            <span class="option-title"
+                                                >No, reviews fall off my
+                                                radar</span
+                                            >
+                                            <span class="option-result"
+                                                >→ See follow-up options</span
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="question-card"
+                                    id="reviewingFollowup"
+                                    style="display: none"
+                                >
+                                    <p class="question">
+                                        What falls through the cracks?
+                                    </p>
+                                    <div class="options">
+                                        <button
+                                            class="option-btn toggle-btn"
+                                            data-reviewing-add="status-board"
+                                        >
+                                            <span class="option-title"
+                                                >Projects stall without me
+                                                noticing</span
+                                            >
+                                            <span class="option-result"
+                                                >+ Project Status Board</span
+                                            >
+                                        </button>
+                                        <button
+                                            class="option-btn toggle-btn"
+                                            data-reviewing-add="aging-view"
+                                        >
+                                            <span class="option-title"
+                                                >Old tasks pile up
+                                                forgotten</span
+                                            >
+                                            <span class="option-result"
+                                                >+ Aging View</span
+                                            >
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="component-selection">
+                                <h4>Your reviewing components:</h4>
+                                <div
+                                    class="selected-components"
+                                    id="reviewingComponents"
+                                >
+                                    <span class="placeholder"
+                                        >Answer the questions above</span
+                                    >
+                                </div>
+                                <p class="component-tip">
+                                    💡 Most common setup: Weekly Review
+                                    Checklist + Aging View (safety net)
+                                </p>
+                            </div>
+
+                            <div class="troubleshooting-tip">
+                                <h5>
+                                    ⚠️ Common problem: System works for a week
+                                    then falls apart
+                                </h5>
+                                <p>
+                                    Schedule review as calendar event, add
+                                    automatic views (aging view) as backstop, or
+                                    reduce complexity if review feels too heavy.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 12: Component Selection - Cleanup -->
+                    <section
+                        class="step"
+                        id="step-cleanup"
+                        data-step="12"
+                        data-requires="cleanup"
+                    >
+                        <div class="step-content">
+                            <h2>🧹 Cleanup Components</h2>
+                            <p class="lead">
+                                Keep it simple—everyone needs an archive.
+                            </p>
+
+                            <div class="component-picker">
+                                <label
+                                    class="component-option selected-default"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        name="cleanup-component"
+                                        value="archive"
+                                        checked
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Archive Bucket</span
+                                        >
+                                        <span class="component-when"
+                                            >Everyone needs this</span
+                                        >
+                                        <span class="component-what"
+                                            >End-state for completed/irrelevant
+                                            items</span
+                                        >
+                                    </span>
+                                </label>
+
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="cleanup-component"
+                                        value="log"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name">Log</span>
+                                        <span class="component-when"
+                                            >You need to reference completion
+                                            history</span
+                                        >
+                                        <span class="component-what"
+                                            >Chronological record of completed
+                                            work</span
+                                        >
+                                    </span>
+                                </label>
+
+                                <label class="component-option">
+                                    <input
+                                        type="checkbox"
+                                        name="cleanup-component"
+                                        value="refactor-pass"
+                                    />
+                                    <span class="component-info">
+                                        <span class="component-name"
+                                            >Refactor Pass</span
+                                        >
+                                        <span class="component-when"
+                                            >Your system gets cluttered
+                                            quickly</span
+                                        >
+                                        <span class="component-what"
+                                            >Periodic maintenance
+                                            checklist</span
+                                        >
+                                    </span>
+                                </label>
+                            </div>
+
+                            <p class="component-tip">
+                                💡 Start with just Archive. Add structure only
+                                if you actually need historical tracking or
+                                regular cleanup.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Step 13: Flow Preview -->
+                    <section class="step" id="step-preview" data-step="13">
+                        <div class="step-content">
+                            <h2>Review Your Flow</h2>
+                            <p class="lead">
+                                Here's your complete productivity flow based on
+                                your selections:
+                            </p>
+
+                            <div class="flow-preview" id="flowPreview">
+                                <!-- Generated by JS -->
+                            </div>
+
+                            <div class="flow-tips">
+                                <h3>Tips for Your First Week</h3>
+                                <div id="flowTips">
+                                    <!-- Generated by JS based on selections -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 14: Export -->
+                    <section class="step" id="step-export" data-step="14">
+                        <div class="step-content">
+                            <h2>Export Your Flow</h2>
+                            <p class="lead">
+                                Copy this structure into Workflowy to get
+                                started.
+                            </p>
+
+                            <div class="export-container">
+                                <div class="export-toggle">
+                                    <label class="toggle-label">
+                                        <input
+                                            type="checkbox"
+                                            id="includeGuide"
+                                        />
+                                        <span class="toggle-switch"></span>
+                                        <span class="toggle-text"
+                                            >Include component guide</span
+                                        >
+                                    </label>
+                                    <p class="toggle-description">
+                                        Adds a reference section explaining each
+                                        component in your flow
+                                    </p>
+                                </div>
+                                <div class="export-box">
+                                    <div class="export-header">
+                                        <span>Workflowy-Ready Format</span>
+                                        <button class="copy-btn" id="copyBtn">
+                                            Copy to Clipboard
+                                        </button>
+                                    </div>
+                                    <pre
+                                        class="export-content"
+                                        id="exportContent"
+                                    ><!-- Generated by JS --></pre>
+                                </div>
+                            </div>
+
+                            <div class="final-principles">
+                                <h3>Remember These Principles</h3>
+                                <ol>
+                                    <li>
+                                        <strong>Start minimal.</strong> Add
+                                        components only when pain is clear.
+                                    </li>
+                                    <li>
+                                        <strong>Match your reality.</strong> If
+                                        you don't check email at designated
+                                        times, don't design a flow that requires
+                                        it.
+                                    </li>
+                                    <li>
+                                        <strong
+                                            >The best flow is the one you'll
+                                            use.</strong
+                                        >
+                                        Ugly but functional wins.
+                                    </li>
+                                    <li>
+                                        <strong>Flows evolve.</strong> What
+                                        works today may not work in 6 months.
+                                        That's normal.
+                                    </li>
+                                    <li>
+                                        <strong>When stuck, simplify.</strong>
+                                        Subtraction beats addition.
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <div class="evolution-note">
+                                <h4>What's Next?</h4>
+                                <p>
+                                    <strong>Week 1-4:</strong> Use this minimal
+                                    flow. Get comfortable with basic movement.
+                                    Notice what hurts.
+                                </p>
+                                <p>
+                                    <strong>Month 2-3:</strong> Add processes
+                                    where pain is acute.
+                                </p>
+                                <p>
+                                    <strong>Month 4+:</strong> Swap components
+                                    that don't fit. Refine transitions.
+                                </p>
+                            </div>
+
+                            <button class="start-over-btn" id="startOverBtn">
+                                Start Over
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar Preview -->
+                <aside class="sidebar" id="sidebar">
+                    <div class="sidebar-header">
+                        <h3>Your Flow</h3>
+                        <span class="quadrant-label" id="sidebarQuadrant"
+                            >—</span
+                        >
+                    </div>
+
+                    <div class="sidebar-content">
+                        <div class="flow-chain" id="flowChain">
+                            <span class="flow-placeholder"
+                                >Select your quadrant to begin</span
+                            >
+                        </div>
+
+                        <div class="components-summary" id="componentsSummary">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div
+                            class="sidebar-clear"
+                            id="sidebarFooter"
+                            style="display: none"
+                        >
+                            <button class="clear-btn" id="clearAllBtn">
+                                Clear all
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-nav">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div
+                                    class="progress-fill"
+                                    id="progressFill"
+                                ></div>
+                            </div>
+                            <span class="progress-text" id="progressText"
+                                >Step 1 of 8</span
+                            >
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="nav-btn" id="prevBtn" disabled>
+                                ← Back
+                            </button>
+                            <button class="nav-btn primary" id="nextBtn">
+                                Get Started →
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+            </main>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
